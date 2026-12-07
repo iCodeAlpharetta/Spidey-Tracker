@@ -3,7 +3,7 @@
 const KEY = "spidey-tracker-v2";
 const CENTER = [33.7756, -84.3963];
 const COLORS = { sighting: "#d3182f", event: "#1d3fa8", bagel: "#e8a317" };
-
+const LABEL = { sighting: "Sighting", event: "Event", bagel: "Bagel run" };
 
 let items = [
     { id: 1, kind: "sighting", title: "Swinging past Centennial Olympic Park", lat: 33.7606, lng: -84.3933, when: "2 min ago" },
@@ -58,18 +58,18 @@ function drawMap() {
             bubblingMouseEvents: false
         }).addTo(pins);
         dot.bindPopup("<b></b><br><small></small>");
-        dot.on("click", () => PublicKeyCredential(i.id, false));
+        dot.on("click", () => pick(i.id, false));
         dot.on("popupopen", e => {
             const node = e.popup.getElement();
             node.querySelector("b").textContent = i.title;
             node.querySelector("small").textContent = LABEL[i.kind] + " – " + i.when;
         });
-        if (selected === i.id) dot.openPop();
+        if (selected === i.id) dot.openPopup();
     });
 
 
     if (draft) {
-        L.circleMaker([draft.lat, draft.lng], {
+        L.circleMarker([draft.lat, draft.lng], {
             radius: 10, color: "#17141f", weight: 2, dashArray: "3 3",
             fillOpacity: 0, bubblingMouseEvents: false
         });addTo(pins);
@@ -105,7 +105,7 @@ function render() {
 
 
 
-function pick() {
+function pick(id, pan) {
     selected = id;
     if (pan) {
         const it = items.find(i => i.id === id);
