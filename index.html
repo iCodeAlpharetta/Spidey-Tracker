@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spidey-Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Spidey <span>Tracker</span></h1>
+        <p>Where in the world is Spider-Man? Browse sightings, or click the map to report one.</p>
+    </header>
+    <main>
+        <section class="card" aria-label="Map">
+            <div class="bar" id="filters" role="group" aria-label="Filter sightings">
+                <button class="chip" data-k="all" aria-pressed="true">All</button>
+                <button class="chip" data-k="Sighting" aria-pressed="false">Sightings</button>
+                <button class="chip" data-k="event" aria-pressed="false">Events</button>
+                <button class="chip" data-k="bagel" aria-pressed="false">Bagel runs</button>         
+            </div>
+            <div id="map" role="region" aria-label="Map with sighting pins"></div>
+            <div class="hint" id="hint">Click anywhere on the map to drop a pin for a new report.</div>
+        </section>
+        <aside class="side">
+            <section class="card"><ul id="list"></ul></section>
+            <section class="card">
+                <form id="form">
+                    <b>Report a sighting</b>
+                    <input id="title" placeholder="What did you see?" required maxlength="60">
+                    <select id="kind" aria-label="Type">
+                        <option value="sighting">Sighting</option>
+                        <option value="event">Event</option>
+                        <option value="bagel">Bagel</option>
+                    </select>
+                    <button class="go" type="submit">Add report</button>
+                </form>
+            </section>
+        </aside>
+    </main>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

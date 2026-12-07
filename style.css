@@ -1,0 +1,172 @@
+:root {
+    --bg: #f3f1f6;
+    --panel: #fff;
+    --ink: #17141f;
+    --mute: #6b6678;
+    --line: #dcd8e4;
+    --red: #d3182f;
+    --blue: #1d3fa8;
+    --map: #e7e4ee;
+    --block: #d5d1e0;
+    --on-accent: #fff;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #12101a;
+        --panel: #1c1927;
+        --ink: #f1eef8;
+        --mute: #9a94ad;
+        --line: #322d44;
+        --red: #ff4b5f;
+        --blue: #7d9bff;
+        --map: #171424;
+        --block: #252036;
+        --on-accent: #10101a;
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #12101a;
+        --panel: #1c1927;
+        --ink: #f1eef8;
+        --mute: #9a94ad;
+        --line: #322d44;
+        --red: #ff4b5f;
+        --blue: #7d9bff;
+        --map: #171424;
+        --block: #252036;
+        --on-accent: #10101a;
+}
+
+
+
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.45 "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+header { padding: 20px 20px 8px; max-width: 1100px; margin: auto; }
+header p { margin: 6px 0 0; color: var(--mute); }
+
+h1 {
+    margin: 0;
+    font: 800 clamp(2rem, 6vw, 3.2rem)/1 "Impact", "Arial Narrow Bold", sans-serif;
+    letter-spacing: .01rem;
+}
+h1 span { color: var(--red); }
+
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 12px 20px 32px;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1.6fr 1fr;
+}
+@media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+
+.side { display: grid; gap: 16px; align-content: start; }
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+
+#map {
+    height: 420px;
+    background: var(--map);
+    cursor: crosshair;
+    z-index: 0;
+}
+#map .leaflet-tile-pane { filter: var(--tile-filter); }
+.leaflet-popup-content { color: #17141f; margin: 10px 14px; }
+
+.hint {
+    padding: 8px 12px;
+    color: var(--mute);
+    font-size: .85rem;
+    border-top: 1px solid var(--line);
+}
+
+
+.bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+}
+.chip {
+    border: 1px solid var(--line);
+    background: none;
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 99px;
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+}
+.chip[aria-pressed="true"] {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--on-accent);
+}
+
+
+ul { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; }
+li button {
+    all: unset;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+}
+li button:hover,
+li button[aria-current="true"] { background: var(--map); }
+li b {display: block; }
+li small {color: var(--mute); }
+
+
+form { display: grid; gap: 8px; padding: 12px; }
+input, select {
+    font: inherit;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--ink);
+    width: 100%;
+}
+.go {
+    background: var(--blue);
+    color: var(--on-accent);
+    border: 0;
+    border-radius: 8px;
+    padding: 10px;
+    font: 700 1rem inherit;
+    cursor: pointer;
+}
+
+
+li button:focus-visible,
+.chip:focus-visible,
+input:focus-visible,
+select:focus-visible,
+.go:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
